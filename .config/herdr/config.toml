@@ -52,7 +52,7 @@ command = "herdr server stop"
 description = "stop server"
 
 [[keys.command]]
-key = "prefix+k"
+key = "prefix+ctrl+k"
 type = "shell"
 command = '''
 id=$(herdr tab list | jq -r 'first(.result.tabs[] | select(.label == "kubernetes") | .tab_id) // empty')
@@ -66,7 +66,7 @@ fi
 description = "sofka: open in new tab"
 
 [[keys.command]]
-key = "prefix+л"
+key = "prefix+ctrl+л"
 type = "shell"
 command = '''
 id=$(herdr tab list | jq -r 'first(.result.tabs[] | select(.label == "kubernetes") | .tab_id) // empty')
@@ -80,13 +80,13 @@ fi
 description = "sofka: open in new tab"
 
 [[keys.command]]
-key = "prefix+z"
+key = "prefix+ctrl+z"
 type = "plugin_action"
 command = "furkankly.zoetrope.open-split"
 description = "zoetrope: session graph (split)"
 
 [[keys.command]]
-key = "prefix+я"
+key = "prefix+ctrl+я"
 type = "plugin_action"
 command = "furkankly.zoetrope.open-split"
 description = "zoetrope: session graph (split)"
