@@ -35,6 +35,7 @@ rex.bind("cmd+s", "session.switch")
 rex.bind("cmd+p", "client.palette.toggle")
 rex.bind("cmd+o", "client.sidebar.activity.toggle")
 
--- External --------------------------------------------------------
+-- Actions ---------------------------------------------------------
+rex.bind("cmd+/", "search")
 rex.bind("ctrl+k", "sofka")
 rex.bind("cmd+y", "hints_url")
