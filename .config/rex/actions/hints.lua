@@ -43,8 +43,18 @@ local function visible_urls()
   })
   if err ~= nil then error(err, 0) end
 
+  -- A server older than the `area` parameter ignores it and returns the whole
+  -- scrollback. Unwrapped screen text never has more lines than the screen has
+  -- rows, so more lines than that means the area was ignored.
+  local size = rex.block.call(terminal, "size", {})
+  local content = res.content or ""
+  local _, newlines = content:gsub("\n", "")
+  if size ~= nil and size.rows ~= nil and newlines + 1 > size.rows then
+    error("Rex server ignores `area` and returned the whole scrollback; restart it (rex server stop)", 0)
+  end
+
   local seen, urls = {}, {}
-  for url in (res.content or ""):gmatch(URL_PATTERN) do
+  for url in content:gmatch(URL_PATTERN) do
     url = url:gsub(TRAILING_JUNK, "")
     if not seen[url] then
       seen[url] = true

@@ -36,6 +36,6 @@ rex.bind("cmd+p", "client.palette.toggle")
 rex.bind("cmd+o", "client.sidebar.activity.toggle")
 
 -- Actions ---------------------------------------------------------
-rex.bind("cmd+/", "search")
+rex.bind("ctrl+/", "search")
 rex.bind("ctrl+k", "sofka")
-rex.bind("cmd+y", "hints_url")
+rex.bind("ctrl+y", "hints_url")
