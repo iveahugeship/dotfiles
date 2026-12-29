@@ -38,7 +38,7 @@ rex.bind("cmd+o", "client.sidebar.activity.toggle")
 -- Terminal passthrough --------------------------------------------
 -- Cmd+<key> can't be encoded for a TUI, so an unbound cmd+d reaches the
 -- terminal as nothing. Send Alt+D (ESC d) instead, which is what sofka's
--- `delete = "alt-d"` listens for (same mapping as ghostty's cmd+d).
+-- `delete = "alt-d"` listens for.
 rex.bind("cmd+d", "pane.send_key", { key = "alt+d" })
 
 -- Actions ---------------------------------------------------------
