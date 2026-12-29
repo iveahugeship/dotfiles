@@ -39,6 +39,7 @@ rex.bind("cmd+o", "client.sidebar.activity.toggle")
 rex.bind("ctrl+/", "search")
 rex.bind("ctrl+k", "sofka")
 rex.bind("ctrl+y", "hints_url")
+rex.bind("cmd+shift+r", "rexdiff")
 
 -- Terminal passthrough --------------------------------------------
 rex.bind("cmd+d", "pane.send_key", { key = "alt+d" })
