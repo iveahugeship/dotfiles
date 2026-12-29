@@ -10,8 +10,9 @@ brew install \
   raycast \
   keka \
   iina \
-  arc \
+  ardia \
   qbittorrent \
+  rex \
   zed
 ```
 
@@ -28,9 +29,7 @@ brew install \
 brew install \
   git \
   tree \
-  mtr \
-  tailspin \
-  spacer
+  mtr 
 ```
 
 ### LLM
@@ -61,4 +60,6 @@ Also you can make symlinks to dotfiles. This way is prefered:
 
 ```
 ln -sf $(pwd)/.zshrc ~/
+ln -sf $(pwd)/.config/zsh ~/.config
+ln -sf $(pwd)/.config/rex ~/.config
 ```
