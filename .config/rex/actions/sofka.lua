@@ -1,44 +1,63 @@
--- sofka: open `sofka` in its own session, reusing it if it already exists.
+-- sofka: toggle the `sofka` Kubernetes TUI in a floating overlay. Pressing the
+-- key again closes it.
 
 -- Constants ------------------------------------------------------------
 
-local shell = "com.superlogical.terminal.shell"
+local terminal = "com.superlogical.terminal"
+
+-- Label of the pane, so a second press of the key finds a sofka that is still
+-- starting, before it is the foreground process.
+local LABEL = "sofka"
 
 -- Helpers --------------------------------------------------------------
 
--- Returns the id of the session labelled `label`, or nil.
-local function find_session(label)
-  local res, err = rex.call("session.list")
+-- Returns `res`, raising `err` if the Rex call failed.
+local function must(res, err)
   if err ~= nil then error(err, 0) end
-  for _, s in ipairs(res.sessions or {}) do
-    if s.label == label then return s.session_id end
+  return res
+end
+
+-- Returns whether sofka is the foreground process of the block `id`.
+local function runs_sofka(id)
+  local p = must(rex.block.call(terminal, "process", { block_id = id }))
+  return p.foreground ~= nil and p.foreground.name == "sofka"
+end
+
+-- Returns the ids of the open sofka blocks.
+local function open_blocks()
+  local ids = {}
+  for _, b in ipairs(must(rex.session.list_blocks{}).blocks or {}) do
+    if b.creator_name == terminal and (b.label == LABEL or runs_sofka(b.block_id)) then
+      table.insert(ids, b.block_id)
+    end
   end
+  return ids
 end
 
 -- Action ---------------------------------------------------------------
 
--- Selects the sofka session, creating it first if needed.
+-- Closes the open sofka blocks, or opens a new overlay if there are none. The
+-- interactive shell gives sofka the alias from .zshrc.
 rex.action{
   name  = "sofka",
-  title = "Sofka: open in separate session",
+  title = "Sofka: toggle overlay",
   run   = function(ctx, args)
-    local id = find_session("sofka")
-    if id == nil then
-      local created, err = rex.call("session.create", {
-        label = "sofka",
-        initial_windows = {
-          {
-            window_label = "sofka",
-            layout = rex.layout.block{
-              flavor  = shell,
-              options = { command = { "zsh", "-ic", "sofka" } },
-            },
-          },
+    local open = open_blocks()
+    if #open == 0 then
+      return must(rex.session.new_layer{
+        bounds = { 0.04, 0.04, 0.92, 0.92 },
+        focus  = true,
+        layout = rex.layout.block{
+          flavor  = terminal .. ".shell",
+          label   = LABEL,
+          options = { command = { "zsh", "-ic", "sofka" } },
         },
       })
-      if err ~= nil then error(err, 0) end
-      id = created.session_id
     end
-    rex.client.queue("session.select", { session_id = id })
+
+    for _, id in ipairs(open) do
+      must(rex.call("block.close", { session_id = ctx.session_id, block_id = id }))
+    end
+    return { closed = open }
   end,
 }
