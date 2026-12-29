@@ -6,7 +6,7 @@
 local BIN      = "/opt/homebrew/bin/rexdiff"
 local terminal = "com.superlogical.terminal"
 
-local PLACEMENT = "split" -- split, zoomed, tab or overlay
+local PLACEMENT = "overlay" -- split, zoomed, tab or overlay
 local DIRECTION = "right" -- of the split: right or down
 
 local PLACEMENTS = { split = true, zoomed = true, tab = true, overlay = true }
