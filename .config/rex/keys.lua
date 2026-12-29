@@ -40,6 +40,7 @@ rex.bind("ctrl+/", "search")
 rex.bind("ctrl+k", "sofka")
 rex.bind("ctrl+y", "hints_url")
 rex.bind("ctrl+r", "rexdiff")
+rex.bind("ctrl+z", "zoetrope")
 
 -- Terminal passthrough --------------------------------------------
 rex.bind("cmd+d", "pane.send_key", { key = "alt+d" })

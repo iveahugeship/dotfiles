@@ -38,6 +38,7 @@ brew install \
 brew install \
   ollama \
   claude-code \
+  furkankly/tap/zoetrope \
   npx
 ```
 
