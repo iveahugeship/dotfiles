@@ -19,8 +19,7 @@ brew install \
 
 ```
 brew install \
-  ghostty \
-  zsh antigen starship \
+  zsh antigen starship
 ```
 
 ### CLI
@@ -40,11 +39,7 @@ brew install \
 brew install \
   ollama \
   claude-code \
-  herdr \
   npx
-
-herdr integration install claude
-herdr plugin install furkankly/zoetrope/herdr-plugin
 ```
 
 ### Kubernetes
@@ -66,5 +61,4 @@ Also you can make symlinks to dotfiles. This way is prefered:
 
 ```
 ln -sf $(pwd)/.zshrc ~/
-ln -sf $(pwd)/.config/ghostty ~/.config
 ```
