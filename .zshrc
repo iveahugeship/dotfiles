@@ -1,3 +1,6 @@
+# Keybindings
+source "$XDG_CONFIG_HOME/zsh/keybindings.zsh"
+
 # Starship
 eval "$(starship init zsh)"
 
@@ -31,7 +34,6 @@ alias -g L='| less'
 alias -g C='| cat'
 alias -g G='| grep'
 alias -g AS='| awk "NR>1"'
-alias -g TS='| tspin | spacer'
 alias -g NUL="2>&1 >/dev/null"
 
 ## Tree
@@ -44,7 +46,3 @@ alias ktx='kubectx'
 alias kns='kubens'
 alias krew='kubectl krew'
 alias sofka='sofka --allow-v1-client-cert --context "$(kubectl config current-context)"'
-
-## Container Use
-alias cu="container-use"
-
