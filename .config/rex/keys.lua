@@ -35,6 +35,12 @@ rex.bind("cmd+s", "session.switch")
 rex.bind("cmd+p", "client.palette.toggle")
 rex.bind("cmd+o", "client.sidebar.activity.toggle")
 
+-- Terminal passthrough --------------------------------------------
+-- Cmd+<key> can't be encoded for a TUI, so an unbound cmd+d reaches the
+-- terminal as nothing. Send Alt+D (ESC d) instead, which is what sofka's
+-- `delete = "alt-d"` listens for (same mapping as ghostty's cmd+d).
+rex.bind("cmd+d", "pane.send_key", { key = "alt+d" })
+
 -- Actions ---------------------------------------------------------
 rex.bind("ctrl+/", "search")
 rex.bind("ctrl+k", "sofka")
